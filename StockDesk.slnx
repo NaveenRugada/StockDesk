@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="App/StockDesk.csproj" />
+  <Project Path="Tests/StockDesk.Tests.csproj" />
+</Solution>

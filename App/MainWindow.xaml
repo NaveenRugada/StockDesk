@@ -1,0 +1,38 @@
+<Window x:Class="StockDesk.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:StockDesk.ViewModels"
+        xmlns:views="clr-namespace:StockDesk.Views"
+        Title="StockDesk" Width="1120" Height="720" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
+        Background="{StaticResource Canvas}" Foreground="{StaticResource Ink}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProductsViewModel}"><views:ProductsView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CustomersViewModel}"><views:CustomersView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NewInvoiceViewModel}"><views:NewInvoiceView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InvoicesViewModel}"><views:InvoicesView /></DataTemplate>
+    </Window.Resources>
+    <!-- Pages report field errors themselves, so the page bindings below must not outline the whole page in red. -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <DockPanel Background="{StaticResource Sidebar}">
+            <TextBlock DockPanel.Dock="Top" Text="StockDesk" Foreground="White" FontSize="20" FontWeight="SemiBold" Margin="24,24,24,22" />
+            <ListBox ItemsSource="{Binding Pages}" SelectedItem="{Binding CurrentPage, ValidatesOnNotifyDataErrors=False}" AutomationProperties.Name="Pages"
+                     ItemContainerStyle="{StaticResource NavItem}" Background="Transparent" BorderThickness="0" Margin="12,0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Text="{Binding Title}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage, ValidatesOnNotifyDataErrors=False}" Margin="28,24" Focusable="False" />
+    </Grid>
+</Window>

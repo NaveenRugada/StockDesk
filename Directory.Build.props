@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Windows only, so skip the native SQLite files for other platforms. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+</Project>
